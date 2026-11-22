@@ -22,7 +22,7 @@
   "actualResult": "실제 결과",
   "categorySummary": "카테고리별 요약",
   "category": "카테고리",
-  "notStarted": "미수행",
+  "notStarted": "N/R",
   "passRateNote": "PASS / (PASS+FAIL+BLOCK)",
   "createdDate": "생성일",
   "completedDate": "완료일",

@@ -96,7 +96,7 @@ export default function ResultImportModal({ projectId, run, onClose, onApplied }
             <div style={styles.counts}>
               <span style={{ color: "var(--color-pass)" }}>PASS {preview.counts.PASS}</span>
               <span style={{ color: "var(--color-fail)" }}>FAIL {preview.counts.FAIL}</span>
-              <span style={{ color: "var(--text-secondary)" }}>NS {preview.counts.NS}</span>
+              <span style={{ color: "var(--text-secondary)" }}>N/R {preview.counts.NS}</span>
             </div>
             <ul style={styles.list}>
               {preview.known_failures > 0 && <li>{t("importKnownFailures", { count: preview.known_failures })}</li>}

@@ -103,7 +103,7 @@ def test_비고와_실제_결과():
     assert best["FE-A-03"].note == "test.fail 로 표시한 알려진 결함이 다시 재현됨 (이슈 #9)"
     assert "해소 후보" in best["FE-A-04"].note
     assert best["FE-A-05"].note == "절차를 수행할 수 없어 건너뜀: 화면 삭제"
-    assert best["FE-B-02"].note == "연쇄가 끊겨 미실행"
+    assert best["FE-B-02"].note == "연쇄가 끊겨 실행되지 않음"
     assert best["FE-A-02"].actual == "Error: Expected: 2", "ANSI 색 코드를 지우고 첫 줄만"
     assert best["FE-A-01"].actual == "통과"
     assert best["FE-A-01"].duration_sec == 1.0

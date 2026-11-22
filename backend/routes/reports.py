@@ -31,6 +31,10 @@ router = APIRouter(
 
 
 
+# 저장 코드 -> 화면 표기. 결과 값 이름은 언어와 무관하다
+RESULT_DISPLAY = {"NS": "N/R", "NA": "N/A"}
+
+
 def report_now(now=None):
     """리포트에 찍는 현재 시각. 서버 시간대(Vercel 함수는 UTC)와 무관하게 KST 다.
 
@@ -667,7 +671,7 @@ REPORT_TEXT = {
         "version": "버전", "environment": "환경", "round": "라운드", "status": "상태",
         "created": "생성일", "completed": "완료일", "executors": "수행자", "duration": "기록된 소요 시간",
         "status_in_progress": "진행 중", "status_completed": "완료",
-        "overall": "전체 현황", "total_tc": "전체 TC", "not_started": "미수행",
+        "overall": "전체 현황", "total_tc": "전체 TC", "not_started": "N/R",
         "pass_rate_note": "PASS / (PASS+FAIL+BLOCK)",
         "comparison": "수행 비교",
         "comparison_base": "비교 대상: {name} (R{round}) · 두 수행 모두에서 수행한 TC {common}건",
@@ -707,7 +711,7 @@ REPORT_TEXT = {
         "version": "Version", "environment": "Environment", "round": "Round", "status": "Status",
         "created": "Created", "completed": "Completed", "executors": "Executed by", "duration": "Recorded duration",
         "status_in_progress": "In progress", "status_completed": "Completed",
-        "overall": "Overall Status", "total_tc": "Total TC", "not_started": "Not started",
+        "overall": "Overall Status", "total_tc": "Total TC", "not_started": "N/R",
         "pass_rate_note": "PASS / (PASS+FAIL+BLOCK)",
         "comparison": "Run Comparison",
         "comparison_base": "Baseline: {name} (R{round}) · {common} TCs executed in both runs",
@@ -1357,7 +1361,8 @@ def report_excel(
             # ★No 는 저장된 no 가 아니라 이 목록의 순번이다(수행 엑셀과 같은 규약).
             row_idx - 1, tc.tc_id, tc.type, tc.category, tc.depth1, tc.depth2,
             tc.priority, tc.test_type, tc.precondition, tc.test_steps, tc.expected_result,
-            result_val, r.actual_result, r.issue_link, r.remarks,
+            # 결과는 저장 코드(NS, NA)가 아니라 화면 표기(N/R, N/A)로 쓴다
+            RESULT_DISPLAY.get(result_val, result_val), r.actual_result, r.issue_link, r.remarks,
         ]
         assert len(row_values) == len(res_headers), "값 개수가 헤더와 다르다"
         for col_idx, val in enumerate(row_values, 1):

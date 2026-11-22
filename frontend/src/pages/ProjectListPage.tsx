@@ -82,11 +82,12 @@ function runHref(r: Pick<RunSummary, "project_id" | "run_id">) {
 function ProgressBar({ run, noTcLabel }: { run: RunSummary; noTcLabel: string }) {
   if (run.total === 0) return <div style={s.barEmpty}>{noTcLabel}</div>;
   const segments = [
-    { key: "pass", val: run.pass, color: RESULT_COLORS.pass },
-    { key: "fail", val: run.fail, color: RESULT_COLORS.fail },
-    { key: "block", val: run.block, color: RESULT_COLORS.block },
-    { key: "na", val: run.na, color: RESULT_COLORS.na },
-    { key: "ns", val: run.total - run.executed, color: RESULT_COLORS.not_started },
+    // label 은 화면 표기다. 저장 코드(NA, NS)를 툴팁에 그대로 쓰지 않는다
+    { key: "pass", label: "PASS", val: run.pass, color: RESULT_COLORS.pass },
+    { key: "fail", label: "FAIL", val: run.fail, color: RESULT_COLORS.fail },
+    { key: "block", label: "BLOCK", val: run.block, color: RESULT_COLORS.block },
+    { key: "na", label: "N/A", val: run.na, color: RESULT_COLORS.na },
+    { key: "ns", label: "N/R", val: run.total - run.executed, color: RESULT_COLORS.not_started },
   ];
   return (
     <div style={s.barTrack}>
@@ -95,7 +96,7 @@ function ProgressBar({ run, noTcLabel }: { run: RunSummary; noTcLabel: string })
           <div
             key={seg.key}
             style={{ width: `${(seg.val / run.total) * 100}%`, backgroundColor: seg.color, height: "100%" }}
-            title={`${seg.key.toUpperCase()}: ${seg.val}`}
+            title={`${seg.label}: ${seg.val}`}
           />
         ) : null
       )}

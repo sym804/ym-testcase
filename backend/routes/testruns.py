@@ -506,7 +506,7 @@ def import_results(
     run_id: int,
     file: Optional[UploadFile] = File(None),
     dry_run: bool = Query(False, description="true 면 계산만 하고 저장하지 않는다"),
-    keep_executed: bool = Query(True, description="이미 기록된 결과를 미실행(NS)으로 덮어쓰지 않는다"),
+    keep_executed: bool = Query(True, description="이미 기록된 결과를 N/R(저장 값 NS)로 덮어쓰지 않는다"),
     label: Optional[str] = Query(None, max_length=100, description="비고 앞머리. 비우면 형식 이름"),
     upload_id: Optional[str] = Query(None, description="스테이징 업로드 id. file 대신 보낸다"),
     db: Session = Depends(get_db),
@@ -550,7 +550,7 @@ def import_results_by_name(
     file: Optional[UploadFile] = File(None),
     upload_id: Optional[str] = Query(None, description="스테이징 업로드 id. file 대신 보낸다"),
     dry_run: bool = Query(False, description="true 면 회차를 만들지 않고 계산만 한다"),
-    keep_executed: bool = Query(True, description="이미 기록된 결과를 미실행(NS)으로 덮어쓰지 않는다"),
+    keep_executed: bool = Query(True, description="이미 기록된 결과를 N/R(저장 값 NS)로 덮어쓰지 않는다"),
     label: Optional[str] = Query(None, max_length=100, description="비고 앞머리. 비우면 형식 이름"),
     db: Session = Depends(get_db),
     current_user: User = Depends(check_project_access("tester")),
@@ -969,6 +969,9 @@ def export_testrun_excel(
 
     for row_idx, tr in enumerate(sorted_results, 2):
         tc = tr.case_view
+        # 수행 엑셀은 기존대로 N/R(NS)을 빈칸으로 둔다. 이 파일을 결과로 다시 읽는 경로는 앱에 없지만,
+        # 외부 도구가 빈칸을 미입력으로 읽는지 확인하지 못해 바꾸지 않았다(SYM-229 하지 않을 것).
+        # 리포트 엑셀(reports.py RESULT_DISPLAY)은 사람이 읽는 용도라 N/R 로 쓴다
         result_display = "" if tr.result == TestResultValue.NS else ("N/A" if tr.result == TestResultValue.NA else tr.result.value)
 
         # ★No 는 저장된 no 가 아니라 이 목록의 순번이다. 파일은 수행 전체를 담으므로

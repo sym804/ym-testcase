@@ -385,14 +385,14 @@ def test_엑셀_요약_시트는_화면_언어를_따른다(db):
                 [c.value for c in wb["Results"][1]])
 
     ko, res_ko = sheets()
-    assert {"전체 현황", "우선순위별 요약", "카테고리별 요약", "미수행", "(미지정)", "우선순위", "카테고리"} <= ko
+    assert {"전체 현황", "우선순위별 요약", "카테고리별 요약", "N/R", "(미지정)", "우선순위", "카테고리"} <= ko
     assert "PASS" in ko and "PASS Rate" in ko, "결과 값 이름은 언어와 무관하다"
     assert not {"Overall Status", "By Priority", "(none)"} & ko
     assert any(v.startswith("테스트 수행: ") for v in ko) and any(v.startswith("상태: 진행 중") for v in ko)
     assert any(v.endswith("테스트 리포트") for v in ko)
 
     en, res_en = sheets("en")
-    assert {"Overall Status", "By Priority", "By Category", "Not started", "(none)"} <= en
+    assert {"Overall Status", "By Priority", "By Category", "N/R", "(none)"} <= en
     assert not {"전체 현황", "(미지정)"} & en
     assert res_ko == res_en and res_ko[:2] == ["No", "TC ID"]
 
@@ -455,3 +455,19 @@ def test_PDF_합격률_칸이_잘리지_않는다(db):
         for f in (p["/Resources"]["/Font"].get_object().values())
     }
     assert len(fonts) >= 2, f"굵은체가 따로 임베드되지 않았다: {fonts}"
+
+
+def test_엑셀_Results_시트의_결과는_화면_표기로_쓴다(db):
+    """저장 코드(NS, NA)가 아니라 화면 표기(N/R, N/A)로 쓴다. 저장값과 API 는 그대로다."""
+    made = _make(db, [
+        ("A", "High", "c", R.PASS, None, None, "t1"),
+        ("B", "High", "c", R.NS, None, None, "t1"),
+        ("C", "High", "c", R.NA, None, None, "t1"),
+    ])
+    project, run, user = made
+    ws = load_workbook(io.BytesIO(_body(
+        report_excel(project_id=project.id, run_id=run.id, db=db, current_user=user)
+    )))["Results"]
+    col = [c.value for c in ws[1]].index("Result") + 1
+    got = sorted(ws.cell(row=r, column=col).value for r in range(2, ws.max_row + 1))
+    assert got == ["N/A", "N/R", "PASS"]

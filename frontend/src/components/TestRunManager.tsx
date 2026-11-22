@@ -862,7 +862,7 @@ const SHORTCUT_MAP: Record<string, string> = { p: "PASS", f: "FAIL", b: "BLOCK",
               }}
             >
               {RESULT_OPTIONS.map((v) => (
-                <option key={v} value={v}>{v}</option>
+                <option key={v} value={v}>{v === "" ? t("notEntered") : v}</option>
               ))}
             </select>
           );
@@ -1307,7 +1307,7 @@ const SHORTCUT_MAP: Record<string, string> = { p: "PASS", f: "FAIL", b: "BLOCK",
                           }}
                           onClick={() => { handleBulkResult(val); setBulkMenuOpen(false); }}
                         >
-                          {val}
+                          {val === "" ? t("notEntered") : val}
                         </button>
                       ))}
                     </div>

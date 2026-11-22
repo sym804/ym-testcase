@@ -60,7 +60,7 @@ const run = (over: Record<string, unknown> = {}) => ({
 });
 const activeA = run();
 const activeA2 = run({ run_id: 12, name: "핫픽스", round: 1, created_at: "2026-01-09T09:00:00", total: 10, executed: 10,
-  pass: 10, fail: 0, block: 0, progress: 100, pass_rate: 100 });
+  pass: 8, fail: 0, block: 0, na: 2, progress: 100, pass_rate: 100 });
 const doneA = run({ run_id: 10, round: 1, status: "completed", completed_at: "2026-01-08T18:00:00", executed: 100,
   pass: 72, fail: 20, block: 8, progress: 100, pass_rate: 72 });
 
@@ -156,6 +156,20 @@ describe("ProjectListPage - 진행 중인 수행", () => {
     expect(row).toHaveTextContent("60/100");
     expect(row).toHaveTextContent("83.3%");
     expect(within(tbl).getAllByRole("row")).toHaveLength(3); // 머리 + 2
+  });
+
+  it("진행 막대 구간 툴팁은 저장 코드가 아니라 화면 표기(N/R, N/A)를 쓴다", async () => {
+    renderPage();
+    await screen.findByText("전체 현황");
+    const row = rowOf(table("진행 중인 수행"), "정기 · 2회차");
+    const tips = Array.from(row.querySelectorAll("[title]")).map((el) => el.getAttribute("title"));
+    // total 100, executed 60 이라 결과를 입력하지 않은 40건이 N/R 구간이다
+    expect(tips).toContain("N/R: 40");
+    expect(tips.some((t) => /^(NS|NA):/.test(t ?? ""))).toBe(false);
+    // N/A 구간(핫픽스: PASS 8, N/A 2)도 저장 코드 NA 가 아니라 N/A 로 보인다
+    const hot = rowOf(table("진행 중인 수행"), "핫픽스");
+    const hotTips = Array.from(hot.querySelectorAll("[title]")).map((el) => el.getAttribute("title"));
+    expect(hotTips).toEqual(expect.arrayContaining(["PASS: 8", "N/A: 2"]));
   });
 
   it("수행 이름은 그 수행이 열리는 링크다", async () => {

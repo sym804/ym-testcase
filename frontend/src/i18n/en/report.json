@@ -22,7 +22,7 @@
   "actualResult": "Actual Result",
   "categorySummary": "Category Summary",
   "category": "Category",
-  "notStarted": "Not Started",
+  "notStarted": "N/R",
   "passRateNote": "PASS / (PASS+FAIL+BLOCK)",
   "createdDate": "Created",
   "completedDate": "Completed",

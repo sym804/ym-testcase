@@ -58,6 +58,9 @@ describe("결과 가져오기 모달", () => {
     const box = await screen.findByTestId("import-preview");
     expect(box).toHaveTextContent("PASS 2");
     expect(box).toHaveTextContent("FAIL 4");
+    // 결과를 입력하지 않은 상태는 내부 코드(NS)가 아니라 화면 표기 N/R 로 보인다
+    expect(box).toHaveTextContent("N/R 1");
+    expect(box).not.toHaveTextContent(/\bNS\b/);
     expect(box).toHaveTextContent("FE-A-04");
     expect(box).toHaveTextContent("FE-B-02");
     expect(applyBtn()).toBeEnabled();

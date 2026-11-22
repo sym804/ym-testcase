@@ -31,7 +31,7 @@ KIND_FAIL = "fail"
 KIND_KNOWN_FAIL = "known_fail"      # test.fail 재현
 KIND_FIXED = "fixed_candidate"      # test.fail 인데 통과
 KIND_SKIP = "skip"                  # test.skip 사유 있음
-KIND_NOT_RUN = "not_run"            # 연쇄가 끊겨 미실행
+KIND_NOT_RUN = "not_run"            # 연쇄가 끊겨 실행되지 않음
 
 KIND_RESULT = {
     KIND_PASS: "PASS",
@@ -288,7 +288,7 @@ def _note(kind: str, reason: str, retries: int) -> str:
     if kind == KIND_SKIP:
         return "절차를 수행할 수 없어 건너뜀: " + (reason or "사유 없음")
     if kind == KIND_NOT_RUN:
-        return "연쇄가 끊겨 미실행"
+        return "연쇄가 끊겨 실행되지 않음"
     return ""
 
 

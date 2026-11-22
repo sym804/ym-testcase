@@ -830,6 +830,10 @@ describe("TestRunManager", () => {
         expect(failElements.length).toBeGreaterThanOrEqual(2);
         expect(screen.getAllByText("BLOCK").length).toBeGreaterThanOrEqual(1);
       });
+      // 결과를 비우는 선택지는 빈칸이 아니라 N/R 로 보인다
+      const passBtn = screen.getAllByText("PASS").find((el) => el.tagName === "BUTTON")!;
+      const labels = within(passBtn.parentElement as HTMLElement).getAllByRole("button").map((b) => b.textContent);
+      expect(labels).toEqual(["N/R", "PASS", "FAIL", "BLOCK", "N/A"]);
     });
   });
 

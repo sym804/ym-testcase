@@ -139,7 +139,7 @@ describe("ReportView", () => {
     });
   });
 
-  it("전체 현황 카드에 미수행과 N/A 건수를 표시한다", async () => {
+  it("전체 현황 카드에 N/R 과 N/A 건수를 표시한다", async () => {
     vi.mocked(reportsApi.getData).mockResolvedValue({
       ...mockReport,
       summary: { total: 50, executed: 33, pass: 20, fail: 10, block: 3, na: 2, not_started: 15, pass_rate: 60.6, fail_rate: 20, block_rate: 6, na_rate: 4, not_started_rate: 30 },
@@ -151,7 +151,7 @@ describe("ReportView", () => {
     });
 
     const nsCard = screen.getByTestId("stat-not-started");
-    expect(nsCard).toHaveTextContent("미수행");
+    expect(nsCard).toHaveTextContent("N/R");
     expect(nsCard).toHaveTextContent("15");
 
     const naCard = screen.getByTestId("stat-na");
@@ -159,7 +159,7 @@ describe("ReportView", () => {
     expect(naCard).toHaveTextContent("2");
   });
 
-  it("전체 현황 카드의 PASS/FAIL/BLOCK/N-A/미수행 합이 전체 TC 와 일치한다", async () => {
+  it("전체 현황 카드의 PASS/FAIL/BLOCK/N-A/N-R 합이 전체 TC 와 일치한다", async () => {
     vi.mocked(reportsApi.getData).mockResolvedValue({
       ...mockReport,
       summary: { total: 50, executed: 33, pass: 20, fail: 10, block: 3, na: 2, not_started: 15, pass_rate: 60.6, fail_rate: 20, block_rate: 6, na_rate: 4, not_started_rate: 30 },
@@ -176,7 +176,7 @@ describe("ReportView", () => {
     expect(nums.reduce((a, b) => a + b, 0)).toBe(50);
   });
 
-  it("카테고리별 요약 표에 미수행 컬럼을 표시한다", async () => {
+  it("카테고리별 요약 표에 N/R 컬럼을 표시한다", async () => {
     vi.mocked(reportsApi.getData).mockResolvedValue({
       ...mockReport,
       category_summary: [{ category: "인증", total: 20, pass: 12, fail: 3, block: 1, na: 1, not_started: 3, pass_rate: 75 }],
@@ -191,7 +191,7 @@ describe("ReportView", () => {
     expect(screen.getByTestId("category-ns-인증")).toHaveTextContent("3");
     expect(screen.getByTestId("category-na-인증")).toHaveTextContent("1");
     const headers = screen.getAllByRole("columnheader").map((th) => th.textContent);
-    expect(headers).toContain("미수행");
+    expect(headers).toContain("N/R");
     expect(headers).toContain("N/A");
   });
 
