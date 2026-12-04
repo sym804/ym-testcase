@@ -137,6 +137,7 @@ jobs:
           e2e/v060-features.spec.ts
           e2e/uploads.spec.ts
           e2e/account-approval.spec.ts
+          e2e/grid-font-size.spec.ts
           --reporter=list
         timeout-minutes: 15
 

@@ -17,6 +17,7 @@ import {
 } from "chart.js";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { GridFontSizeProvider } from "./contexts/GridFontSizeContext";
 import App from "./App";
 import ErrorBoundary from "./components/ErrorBoundary";
 import "./i18n";
@@ -47,6 +48,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <ThemeProvider>
+      <GridFontSizeProvider>
       <AuthProvider>
         <ErrorBoundary>
         <App />
@@ -62,6 +64,7 @@ createRoot(document.getElementById("root")!).render(
         />
       </ErrorBoundary>
       </AuthProvider>
+      </GridFontSizeProvider>
       </ThemeProvider>
     </BrowserRouter>
   </StrictMode>

@@ -6,6 +6,8 @@
 }
 
 :root {
+  /* 표(AG Grid) 글자 크기. 헤더의 가-/가+ 가 루트 인라인 스타일로 덮는다(GridFontSizeContext). */
+  --grid-font-size: 12px;
   /* 폰트. 한글은 Pretendard 가 맡는다.
      예전 본문은 Inter(로드되지 않음)였고 한글은 맑은 고딕으로 대체됐다.
      코드는 Consolas 인데 한글 글리프가 없어 TC 본문 `<운영자 ID>` 같은 한글만
@@ -326,7 +328,7 @@ select:focus {
 .ag-theme-alpine,
 .ag-theme-quartz {
   --ag-font-family: var(--font-sans);
-  --ag-font-size: 12px;
+  --ag-font-size: var(--grid-font-size, 12px);
   --ag-header-background-color: #1E293B;
   --ag-header-foreground-color: #F1F5F9;
   --ag-header-icon-filtered: #93C5FD;
@@ -411,7 +413,7 @@ select:focus {
   white-space: pre-wrap;
   word-break: break-word;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: var(--grid-font-size, 12px);
 }
 
 .ag-cell-edit-wrapper {
@@ -513,7 +515,7 @@ select:focus {
   white-space: pre-wrap;
   word-break: break-word;
   line-height: 1.5;
-  font-size: 12px;
+  font-size: var(--grid-font-size, 12px);
 }
 .md-cell strong {
   font-weight: 700;

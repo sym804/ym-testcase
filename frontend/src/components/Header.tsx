@@ -2,6 +2,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import { useTheme } from "../contexts/ThemeContext";
+import { useGridFontSize } from "../contexts/GridFontSizeContext";
 import { useEffect, useRef, useState } from "react";
 import { projectsApi, searchApi, authApi } from "../api";
 import { PROJECT_ORDER_EVENT } from "../api/events";
@@ -17,6 +18,7 @@ export default function Header() {
   const { user, logout } = useAuth();
   const { t, i18n } = useTranslation("header");
   const { theme, toggleTheme } = useTheme();
+  const fontSize = useGridFontSize();
   const navigate = useNavigate();
 
   const toggleLang = () => {
@@ -234,6 +236,25 @@ export default function Header() {
       </div>
 
       <div style={styles.right}>
+        {/* 표(AG Grid) 글자 크기. TC 시트 표와 수행 표에 함께 적용된다(GridFontSizeContext). */}
+        <button
+          style={fontSize.canDecrease ? styles.fontBtn : { ...styles.fontBtn, ...styles.fontBtnDisabled }}
+          onClick={fontSize.decrease}
+          disabled={!fontSize.canDecrease}
+          title={t("fontSmaller", { size: fontSize.size })}
+          aria-label={t("fontSmaller", { size: fontSize.size })}
+        >
+          {i18n.language === "ko" ? "가-" : "A-"}
+        </button>
+        <button
+          style={fontSize.canIncrease ? styles.fontBtn : { ...styles.fontBtn, ...styles.fontBtnDisabled }}
+          onClick={fontSize.increase}
+          disabled={!fontSize.canIncrease}
+          title={t("fontLarger", { size: fontSize.size })}
+          aria-label={t("fontLarger", { size: fontSize.size })}
+        >
+          {i18n.language === "ko" ? "가+" : "A+"}
+        </button>
         {/* 버튼 안이 이모지뿐이라 그 이모지가 접근 가능한 이름이 된다.
             title 은 다른 이름이 없을 때만 쓰이므로 여기서는 무시된다. */}
         <button
@@ -475,6 +496,21 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 12,
     fontWeight: 600,
     cursor: "pointer",
+  },
+  fontBtn: {
+    padding: "4px 8px",
+    borderRadius: 6,
+    border: "1px solid var(--border-header)",
+    backgroundColor: "transparent",
+    color: "var(--text-header-secondary)",
+    fontSize: 12,
+    fontWeight: 600,
+    cursor: "pointer",
+    lineHeight: 1,
+  },
+  fontBtnDisabled: {
+    opacity: 0.4,
+    cursor: "default",
   },
   themeBtn: {
     padding: "4px 8px",

@@ -4,6 +4,8 @@
   "moreResults": "+{{count}} more...",
   "darkMode": "Dark Mode",
   "lightMode": "Light Mode",
+  "fontSmaller": "Smaller table text (now {{size}}px)",
+  "fontLarger": "Larger table text (now {{size}}px)",
   "help": "Help",
   "adminManual": "Admin Manual",
   "admin": "Admin",

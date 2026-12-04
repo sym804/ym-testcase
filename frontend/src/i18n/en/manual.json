@@ -22,7 +22,7 @@
     "settings": "13. Settings",
     "roles": "14. Role-based Permissions",
     "header": "15. Header / Navigation",
-    "theme": "16. Theme (Dark Mode)",
+    "theme": "16. Theme and Table Text Size",
     "shortcuts": "17. Keyboard Shortcuts"
   },
   "overview": {
@@ -642,6 +642,9 @@
     "row_theme_area": "Theme Toggle",
     "row_theme_func": "Light/Dark Switch",
     "row_theme_desc": "Click the 🌙 icon to switch themes. Setting is saved in browser",
+    "row_fontsize_area": "Table Text Size",
+    "row_fontsize_func": "A- / A+",
+    "row_fontsize_desc": "Choose 11, 12, 14 or 16px for the test case and test run tables. Setting is saved in browser",
     "row_admin_area": "Admin Button",
     "row_admin_func": "Admin Page",
     "row_admin_desc": "Shown only for Admin role. Navigates to user management page",
@@ -664,10 +667,13 @@
     "ak_warn": "<strong>Note:</strong> When the password changes (by the user, an admin reset, or account recovery), every API key of that account is revoked. Issue a new key for your scripts."
   },
   "theme": {
-    "title": "16. Theme (Dark Mode)",
+    "title": "16. Theme and Table Text Size",
     "imgAlt_project": "Dark mode - Project",
     "p1": "Click the 🌙 icon in the header to switch between light and dark themes.",
     "imgAlt_dashboard": "Dark mode - Dashboard",
+    "li3": "Use the <strong>A-</strong> / <strong>A+</strong> buttons in the header to set the text size of the test case and test run tables to 11, 12, 14 or 16px. The default is 12px, and the button is disabled at the smallest or largest size.",
+    "li4": "The text size is also saved in the browser and persists across sessions. Rows grow to fit the content when the text gets larger.",
+    "imgAlt_font": "Table text size 16px",
     "li1": "Theme settings are saved to browser local storage and persist across sessions.",
     "li2": "The theme is applied uniformly across all pages, grids, and charts."
   },

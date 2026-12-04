@@ -931,6 +931,11 @@ export default function UserManualPage() {
                   <td style={s.td}>{t("header.row_theme_desc")}</td>
                 </tr>
                 <tr>
+                  <td style={s.td}>{t("header.row_fontsize_area")}</td>
+                  <td style={s.td}>{t("header.row_fontsize_func")}</td>
+                  <td style={s.td}>{t("header.row_fontsize_desc")}</td>
+                </tr>
+                <tr>
                   <td style={s.td}>{t("header.row_admin_area")}</td>
                   <td style={s.td}>{t("header.row_admin_func")}</td>
                   <td style={s.td}>{t("header.row_admin_desc")}</td>
@@ -977,6 +982,11 @@ export default function UserManualPage() {
             <ul style={s.ul}>
               <li>{t("theme.li1")}</li>
               <li>{t("theme.li2")}</li>
+            </ul>
+            <img src="/manual-images/46_grid_font_size.png" alt={t("theme.imgAlt_font")} style={s.img} />
+            <ul style={s.ul}>
+              <li dangerouslySetInnerHTML={{ __html: t("theme.li3") }} />
+              <li>{t("theme.li4")}</li>
             </ul>
           </section>
 

@@ -7,6 +7,7 @@ import Header from "../components/Header";
 import { PROJECT_ORDER_EVENT } from "../api/events";
 import { projectsApi } from "../api";
 import { UserRole } from "../types";
+import { GridFontSizeProvider } from "../contexts/GridFontSizeContext";
 
 // Mock contexts
 const mockUser = {
@@ -255,5 +256,47 @@ describe("Header 콜백 알림 한 번", () => {
     await waitFor(() => expect(toast.success).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 50));
     expect(vi.mocked(toast.success).mock.calls.filter((c) => c[0] === "Google 계정을 연결했습니다.")).toHaveLength(1);
+  });
+});
+
+describe("Header 표 글자 크기", () => {
+  function renderWithFont() {
+    return render(
+      <MemoryRouter initialEntries={["/projects"]}>
+        <GridFontSizeProvider>
+          <Header />
+        </GridFontSizeProvider>
+      </MemoryRouter>
+    );
+  }
+
+  beforeEach(() => {
+    localStorage.removeItem("grid_font_size");
+  });
+
+  it("글자 크기 버튼 두 개가 현재 크기를 이름에 담는다", () => {
+    renderWithFont();
+    expect(screen.getByRole("button", { name: "표 글자 크게 (현재 12px)" })).toHaveTextContent("가+");
+    expect(screen.getByRole("button", { name: "표 글자 작게 (현재 12px)" })).toHaveTextContent("가-");
+  });
+
+  it("크게를 누르면 이름이 14px 로 바뀌고 저장된다", async () => {
+    renderWithFont();
+    await userEvent.click(screen.getByRole("button", { name: "표 글자 크게 (현재 12px)" }));
+    expect(screen.getByRole("button", { name: "표 글자 크게 (현재 14px)" })).toBeInTheDocument();
+    expect(localStorage.getItem("grid_font_size")).toBe("14");
+  });
+
+  it("16px 에서 크게 버튼은 비활성화된다", () => {
+    localStorage.setItem("grid_font_size", "16");
+    renderWithFont();
+    expect(screen.getByRole("button", { name: "표 글자 크게 (현재 16px)" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "표 글자 작게 (현재 16px)" })).toBeEnabled();
+  });
+
+  it("11px 에서 작게 버튼은 비활성화된다", () => {
+    localStorage.setItem("grid_font_size", "11");
+    renderWithFont();
+    expect(screen.getByRole("button", { name: "표 글자 작게 (현재 11px)" })).toBeDisabled();
   });
 });

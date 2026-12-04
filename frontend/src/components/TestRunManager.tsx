@@ -854,7 +854,8 @@ const SHORTCUT_MAP: Record<string, string> = { p: "PASS", f: "FAIL", b: "BLOCK",
                 border: "none",
                 background: "transparent",
                 color: "inherit",
-                fontSize: 12,
+                // 표 글자 크기(가- / 가+)를 따른다. 고정 px 이면 16px 에서도 12px 로 남는다
+                fontSize: "inherit",
                 fontWeight: 600,
                 cursor: readOnly ? "default" : "pointer",
                 textAlign: "center",
@@ -913,7 +914,7 @@ const SHORTCUT_MAP: Record<string, string> = { p: "PASS", f: "FAIL", b: "BLOCK",
                 <span key={att.id} style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>
                   <span
                     style={{
-                      fontSize: 11,
+                      fontSize: "calc(var(--grid-font-size, 12px) - 1px)",
                       color: "#2563EB",
                       cursor: "pointer",
                       textDecoration: "underline",
@@ -937,7 +938,7 @@ const SHORTCUT_MAP: Record<string, string> = { p: "PASS", f: "FAIL", b: "BLOCK",
                   </span>
                   {!readOnly && (
                     <span
-                      style={{ fontSize: 11, color: "var(--color-fail)", cursor: "pointer", fontWeight: 700 }}
+                      style={{ fontSize: "calc(var(--grid-font-size, 12px) - 1px)", color: "var(--color-fail)", cursor: "pointer", fontWeight: 700 }}
                       title={t("common:delete")}
                       onClick={(e) => { e.stopPropagation(); handleDeleteAttachment(att.id, row.id); }}
                     >×</span>

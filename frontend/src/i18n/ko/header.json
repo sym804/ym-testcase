@@ -4,6 +4,8 @@
   "moreResults": "+{{count}}건 더...",
   "darkMode": "다크 모드",
   "lightMode": "라이트 모드",
+  "fontSmaller": "표 글자 작게 (현재 {{size}}px)",
+  "fontLarger": "표 글자 크게 (현재 {{size}}px)",
   "help": "도움말",
   "adminManual": "운영 매뉴얼",
   "admin": "관리",
