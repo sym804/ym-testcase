@@ -21,11 +21,37 @@
 ## 현재 버전
 
 ```
-YM TestCase System  v2.3.5.0  (2026-12-04)
-├── Frontend       v1.14.4.0
-├── Backend        v2.3.4.1
+YM TestCase System  v2.3.6.0  (2026-12-05)
+├── Frontend       v1.14.4.1
+├── Backend        v2.3.4.2
 └── Database       v1.5.0.0
 ```
+
+---
+
+## System 2.3.6.0 / BE 2.3.4.2 / FE 1.14.4.1 / DB 1.5.0.0 - [fix] 히스토리의 예시 문구 정리, 매뉴얼 캡처 샘플 교체 (2026-12-05)
+
+### 이슈
+
+- SYM-214 git 히스토리에 정리 전 예시 문구가 남아 있다 (bug/major/security)
+- SYM-232 매뉴얼과 README 캡처에 개발 DB 의 실제 프로젝트가 찍혀 있다 (bug/minor/security)
+
+### 변경
+
+- git 히스토리 전체(커밋 메시지 포함)의 예시 문구를 일반 예시로 교체
+- 매뉴얼 그림 30장, README 캡처 7장을 빈 DB 와 샘플 데이터로 다시 캡처. 히스토리의 옛 그림은 현재 판으로 교체, 지금 없는 그림은 삭제
+- capture-all-manual.spec.ts 는 격리 백엔드(8018)의 빈 DB 에서만 실행. 개발 DB 를 찍던 캡처 스펙 2개 삭제, 기본 E2E 에서 캡처 스펙 제외
+- 테스트 예시의 이슈 키와 수행 이름을 일반 예시로 교체. QA 2인 통과
+
+### 영향
+
+- 모든 커밋 SHA 가 바뀜. 기존 클론과 포크는 새 히스토리를 다시 받아야 함
+- 자동화 결과 가져오기의 비고 문구 표현이 바뀜. 판정은 같음
+
+### 조치
+
+- 기존 클론: `git fetch origin` 후 `git reset --hard origin/main`, 또는 새로 클론
+- 이 레포를 upstream 으로 따르는 비공개 레포: `git fetch upstream` 후 `git reset --hard upstream/main`, 배포 브랜치 다시 푸시
 
 ---
 
